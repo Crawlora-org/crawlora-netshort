@@ -1,0 +1,726 @@
+{
+  "platform": "netshort",
+  "operationCount": 10,
+  "operationIds": [
+    "netshort-browse",
+    "netshort-genres",
+    "netshort-home",
+    "netshort-hot",
+    "netshort-label",
+    "netshort-plots",
+    "netshort-popular-labels",
+    "netshort-search",
+    "netshort-title",
+    "netshort-toplist"
+  ],
+  "methods": {
+    "browse": "netshort-browse",
+    "genres": "netshort-genres",
+    "home": "netshort-home",
+    "hot": "netshort-hot",
+    "label": "netshort-label",
+    "plots": "netshort-plots",
+    "popular_labels": "netshort-popular-labels",
+    "search": "netshort-search",
+    "title": "netshort-title",
+    "toplist": "netshort-toplist"
+  },
+  "operations": {
+    "netshort-browse": {
+      "id": "netshort-browse",
+      "method": "GET",
+      "path": "/netshort/browse",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Locale, defaults to en",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "1-based page of 10 titles, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-genres": {
+      "id": "netshort-genres",
+      "method": "GET",
+      "path": "/netshort/genres",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Locale, defaults to en",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-home": {
+      "id": "netshort-home",
+      "method": "GET",
+      "path": "/netshort/home",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Locale, defaults to en (the un-prefixed default)",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-hot": {
+      "id": "netshort-hot",
+      "method": "GET",
+      "path": "/netshort/hot",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Locale, defaults to en (the un-prefixed default)",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "1-based page of 20 titles, defaults to 1; a page past the end is a 404",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-label": {
+      "id": "netshort-label",
+      "method": "GET",
+      "path": "/netshort/label",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "label_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Type-2 labelId from netshort-genres",
+          "in": "query",
+          "name": "label_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2117544125728063490"
+        },
+        {
+          "description": "labelName of the same label from netshort-genres; it is part of the site's own path",
+          "in": "query",
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "x-example": "Revenge"
+        },
+        {
+          "description": "1-based page of 24 titles, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-plots": {
+      "id": "netshort-plots",
+      "method": "GET",
+      "path": "/netshort/plots",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Locale, defaults to en",
+          "enum": [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "1-based page of 24 titles, defaults to 1; a page past the end is a 404",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-popular-labels": {
+      "id": "netshort-popular-labels",
+      "method": "GET",
+      "path": "/netshort/popular-labels",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en_US",
+            "zh_TW",
+            "ja_JP",
+            "ko_KR",
+            "es_ES",
+            "th_TH",
+            "id_ID",
+            "pt_PT",
+            "zh_CN",
+            "it_IT",
+            "de_DE",
+            "fr_FR",
+            "tr_TR",
+            "ms_MY",
+            "ar_AE",
+            "vi_VN",
+            "hi_IN"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Locale sent as content-language",
+          "enum": [
+            "en_US",
+            "zh_TW",
+            "ja_JP",
+            "ko_KR",
+            "es_ES",
+            "th_TH",
+            "id_ID",
+            "pt_PT",
+            "zh_CN",
+            "it_IT",
+            "de_DE",
+            "fr_FR",
+            "tr_TR",
+            "ms_MY",
+            "ar_AE",
+            "vi_VN",
+            "hi_IN"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en_US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-search": {
+      "id": "netshort-search",
+      "method": "GET",
+      "path": "/netshort/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en_US",
+            "zh_TW",
+            "ja_JP",
+            "ko_KR",
+            "es_ES",
+            "th_TH",
+            "id_ID",
+            "pt_PT",
+            "zh_CN",
+            "it_IT",
+            "de_DE",
+            "fr_FR",
+            "tr_TR",
+            "ms_MY",
+            "ar_AE",
+            "vi_VN",
+            "hi_IN"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Keyword to search for",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "love"
+        },
+        {
+          "description": "1-based result page, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page, 1-50, default 10; the upstream floors page 1 at 15 items",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Locale sent as content-language; results are locale-specific",
+          "enum": [
+            "en_US",
+            "zh_TW",
+            "ja_JP",
+            "ko_KR",
+            "es_ES",
+            "th_TH",
+            "id_ID",
+            "pt_PT",
+            "zh_CN",
+            "it_IT",
+            "de_DE",
+            "fr_FR",
+            "tr_TR",
+            "ms_MY",
+            "ar_AE",
+            "vi_VN",
+            "hi_IN"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en_US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-title": {
+      "id": "netshort-title",
+      "method": "GET",
+      "path": "/netshort/title",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "title_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "shortPlayId from any catalogue card or search result",
+          "in": "query",
+          "name": "title_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2112388670085812226"
+        },
+        {
+          "description": "Optional slug from the card URL (the text between /episode/ and the trailing -id); the id resolves the route",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "the-dragons-silly-captive"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "netshort-toplist": {
+      "id": "netshort-toplist",
+      "method": "GET",
+      "path": "/netshort/toplist",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "board",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "trending-short-dramas",
+            "new-short-drama-releases",
+            "recommended-short-dramas",
+            "exclusive-original-short-dramas"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Board slug",
+          "enum": [
+            "trending-short-dramas",
+            "new-short-drama-releases",
+            "recommended-short-dramas",
+            "exclusive-original-short-dramas"
+          ],
+          "in": "query",
+          "name": "board",
+          "required": true,
+          "type": "string",
+          "x-example": "trending-short-dramas"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1684 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "netshort.Card": {
+      "properties": {
+        "cover": {
+          "description": "Cover image with the CDN's ~tplv- resizing suffix removed.",
+          "type": "string"
+        },
+        "episode_count": {
+          "description": "totalEpisode: episode count the card prints.",
+          "example": 35,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as NetShort sent it (for example shortPlayAddress, groupShortPlayCover, isChase, sort, the markup-bearing shortPlayName, the label rows' own extra keys under labelList). Omitted when there are none.",
+          "type": "object"
+        },
+        "full_episodes_url": {
+          "description": "fullEpisodeNameUrl: the site-relative /full-episodes/<slug>-<id> path\nthat listing cards link to.",
+          "example": "/full-episodes/the-dragons-silly-captive-2112388670085812226",
+          "type": "string"
+        },
+        "id": {
+          "description": "shortPlayId: the title's 19-digit snowflake id, and the id every other\nendpoint takes.",
+          "example": "2112388670085812226",
+          "type": "string"
+        },
+        "is_finished": {
+          "description": "True when the card is flagged finished.",
+          "type": "boolean"
+        },
+        "labels": {
+          "description": "Labels attached to the card (the type-1 label space). Pass the id and\nname of a type-2 label (from netshort-genres) to netshort-label.",
+          "items": {
+            "$ref": "#/definitions/netshort.Label"
+          },
+          "type": "array"
+        },
+        "language": {
+          "description": "language: the card's catalogue locale as the payload prints it, e.g.\nen_US.",
+          "example": "en_US",
+          "type": "string"
+        },
+        "library_id": {
+          "description": "shortPlayLibraryId: the library (series) id the title belongs to.",
+          "example": "2112388666566791169",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display title with the upstream's match-highlight markup removed.",
+          "example": "The Dragon's Silly Captive",
+          "type": "string"
+        },
+        "synopsis": {
+          "description": "Synopsis line the card prints.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Site-relative episode path from the card, e.g. /episode/<slug>-<id>.",
+          "example": "/episode/the-dragons-silly-captive-2112388670085812226",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.CurrentEpisode": {
+      "properties": {
+        "cover": {
+          "type": "string"
+        },
+        "created_at": {
+          "description": "createTime, uploadTime, updateTime and publishTime as\n\"2006-01-02 15:04:05\" (UTC), converted from epoch milliseconds.",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "description": "duration in seconds, as the payload prints it.",
+          "example": 272.5,
+          "type": "number"
+        },
+        "episode_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as NetShort sent it (including playVoucher, the signed play URL, and subtitleList). Omitted when there are none.",
+          "type": "object"
+        },
+        "gold_coin_price": {
+          "description": "episodeGoldCoinPrice: the in-app coin price to unlock the episode.",
+          "example": 50,
+          "type": "integer"
+        },
+        "introduce": {
+          "type": "string"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "title": {
+          "description": "episodeTitle and episodeIntroduce, when the payload carries them (null for\nevery title sampled on 2026-11-29).",
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "uploaded_at": {
+          "type": "string"
+        },
+        "web_cover": {
+          "description": "episodeWebCover, when the payload carries one.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.Episode": {
+      "properties": {
+        "cover": {
+          "type": "string"
+        },
+        "episode_id": {
+          "example": "2112388670085812227",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as NetShort sent it (episode keys beyond id, number, lock and cover). Omitted when there are none.",
+          "type": "object"
+        },
+        "locked": {
+          "description": "True when the upstream locks the episode (paid/app-only window).",
+          "type": "boolean"
+        },
+        "number": {
+          "example": 1,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Site-relative episode page from episodeChunkList: the title path for\nepisode 1 and <title path>-ep-<n> for the rest.",
+          "example": "/episode/the-dragons-silly-captive-2112388670085812226-ep-2",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.GenreLabel": {
+      "properties": {
+        "id": {
+          "description": "labelId; pass it (with the name) to netshort-label.",
+          "example": "2117547232532922378",
+          "type": "string"
+        },
+        "name": {
+          "example": "Young Adult",
+          "type": "string"
+        },
+        "path": {
+          "description": "Site-relative label path, e.g. /drama/Young%20Adult-<id>-2.",
+          "type": "string"
+        },
+        "play_count": {
+          "description": "playCount the payload reports for the label.",
+          "example": 10244,
+          "type": "integer"
+        },
+        "tab": {
+          "description": "Tab key this label belongs to.",
+          "example": "all-plots",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.GenreTab": {
+      "properties": {
+        "capped": {
+          "description": "True when this tab returned exactly the upstream's 50-label cap, so more\nvalues may exist. The site's own encrypted nav route returned the same\nrows, so the cap is upstream's, not this parser's.",
+          "example": true,
+          "type": "boolean"
+        },
+        "key": {
+          "description": "tab key from the payload, e.g. \"story\".",
+          "example": "story",
+          "type": "string"
+        },
+        "label_count": {
+          "description": "Number of labels the payload carried for this tab.",
+          "example": 50,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Story",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.GenresResponse": {
+      "properties": {
+        "capped": {
+          "description": "True when at least one tab hit the upstream's 50-label cap. When true the\nlist is the site's complete navigation, but the site's own navigation is\nitself capped — do not describe it as exhaustive.",
+          "example": true,
+          "type": "boolean"
+        },
+        "labels": {
+          "items": {
+            "$ref": "#/definitions/netshort.GenreLabel"
+          },
+          "type": "array"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "tabs": {
+          "items": {
+            "$ref": "#/definitions/netshort.GenreTab"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.HomeResponse": {
+      "properties": {
+        "hero": {
+          "description": "Hero is the home page's hero carousel (initialSwiperData), in the site's\norder. It is a separate curated list from the shelves.",
+          "items": {
+            "$ref": "#/definitions/netshort.Card"
+          },
+          "type": "array"
+        },
+        "language": {
+          "description": "Locale the shelves were read for.",
+          "example": "en",
+          "type": "string"
+        },
+        "shelves": {
+          "items": {
+            "$ref": "#/definitions/netshort.Shelf"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.HotResponse": {
+      "properties": {
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "page": {
+          "description": "pageNum from the payload.",
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "description": "pageSize from the payload: 20.",
+          "example": 20,
+          "type": "integer"
+        },
+        "titles": {
+          "items": {
+            "$ref": "#/definitions/netshort.HotTitle"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "totalCount from the payload: the number of hot-series entries.",
+          "example": 12191,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.HotTitle": {
+      "properties": {
+        "content_language": {
+          "description": "language the row reports for the title, e.g. en_US.",
+          "example": "en_US",
+          "type": "string"
+        },
+        "cover": {
+          "description": "Cover image with the CDN's ~tplv- resizing suffix removed.",
+          "type": "string"
+        },
+        "entry_id": {
+          "description": "id of the marketing entry (not the title id; the title id is `id`).",
+          "example": "2126707690149015554",
+          "type": "string"
+        },
+        "episode_count": {
+          "description": "totalEpisode: episode count the card prints.",
+          "example": 35,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as NetShort sent it (for example shortPlayAddress, groupShortPlayCover, isChase, sort, the markup-bearing shortPlayName, the label rows' own extra keys under labelList). Omitted when there are none.",
+          "type": "object"
+        },
+        "full_episodes_url": {
+          "description": "fullEpisodeNameUrl: the site-relative /full-episodes/<slug>-<id> path\nthat listing cards link to.",
+          "example": "/full-episodes/the-dragons-silly-captive-2112388670085812226",
+          "type": "string"
+        },
+        "hot_url": {
+          "description": "The title's /hotseries/<slug>-<id> landing path (shortPlayNameUrl). `url`\nis the /episode/ path, as on every other catalogue card.",
+          "example": "/hotseries/sanxingdui-streaming-live-from-3000-years-ago-2125168377675165698",
+          "type": "string"
+        },
+        "id": {
+          "description": "shortPlayId: the title's 19-digit snowflake id, and the id every other\nendpoint takes.",
+          "example": "2112388670085812226",
+          "type": "string"
+        },
+        "is_finished": {
+          "description": "True when the card is flagged finished.",
+          "type": "boolean"
+        },
+        "labels": {
+          "description": "Labels attached to the card (the type-1 label space). Pass the id and\nname of a type-2 label (from netshort-genres) to netshort-label.",
+          "items": {
+            "$ref": "#/definitions/netshort.Label"
+          },
+          "type": "array"
+        },
+        "language": {
+          "description": "language: the card's catalogue locale as the payload prints it, e.g.\nen_US.",
+          "example": "en_US",
+          "type": "string"
+        },
+        "library_id": {
+          "description": "shortPlayLibraryId: the library (series) id the title belongs to.",
+          "example": "2112388666566791169",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display title with the upstream's match-highlight markup removed.",
+          "example": "The Dragon's Silly Captive",
+          "type": "string"
+        },
+        "synopsis": {
+          "description": "Synopsis line the card prints.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Site-relative episode path from the card, e.g. /episode/<slug>-<id>.",
+          "example": "/episode/the-dragons-silly-captive-2112388670085812226",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.Label": {
+      "properties": {
+        "id": {
+          "example": "2117547232532922378",
+          "type": "string"
+        },
+        "name": {
+          "example": "Revenge",
+          "type": "string"
+        },
+        "path": {
+          "description": "Site-relative label path as the payload prints it.",
+          "example": "/drama/Revenge-2117547232532922378-2",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.ListingResponse": {
+      "properties": {
+        "featured_labels": {
+          "description": "FeaturedLabels is the plot index page's own label strip\n(initialLabelList, type-1 id space, 10 labels in the 2026-11-07\ncapture). Only the plot index carries it.",
+          "items": {
+            "$ref": "#/definitions/netshort.Label"
+          },
+          "type": "array"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "page": {
+          "description": "Page actually returned. page/0 and page/1 both canonicalise to 1 upstream.",
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "description": "PageSize the route uses: 24 for the plot index and label pages, 10 for\nthe browse index.",
+          "example": 24,
+          "type": "integer"
+        },
+        "titles": {
+          "items": {
+            "$ref": "#/definitions/netshort.Card"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "totalCount from the payload: the site's own catalogue size.",
+          "example": 11575,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.PopularLabel": {
+      "properties": {
+        "id": {
+          "example": "1983832036122378242",
+          "type": "string"
+        },
+        "name": {
+          "example": "Warlord",
+          "type": "string"
+        },
+        "path": {
+          "description": "Site-relative label path as the payload prints it: /drama/<name>-<id>.",
+          "example": "/drama/Warlord-1983832036122378242",
+          "type": "string"
+        },
+        "play_count": {
+          "description": "playCount the payload reports; 0 for every label on 2026-11-28.",
+          "example": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.PopularLabelsResponse": {
+      "properties": {
+        "labels": {
+          "items": {
+            "$ref": "#/definitions/netshort.PopularLabel"
+          },
+          "type": "array"
+        },
+        "language": {
+          "example": "en_US",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.SearchResponse": {
+      "properties": {
+        "approximate": {
+          "description": "Always true: the search is fuzzy (an unmatched keyword still returns\ntoken matches) and pages are not a strict partition, so results are\napproximate. Dedupe by `id` when accumulating pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "language": {
+          "example": "en_US",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "description": "Requested page size. The response may carry more results than this: the\nupstream floors page 1 at 15 items.",
+          "example": 10,
+          "type": "integer"
+        },
+        "query": {
+          "example": "love",
+          "type": "string"
+        },
+        "results": {
+          "description": "Results in the upstream's own order. `name` has the upstream's match\nhighlighting stripped.",
+          "items": {
+            "$ref": "#/definitions/netshort.Card"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Upstream total when the route reports one; 0 when it does not.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.Shelf": {
+      "properties": {
+        "list_page_url": {
+          "description": "listPageUrl the shelf's \"see all\" link points at, site-relative.",
+          "example": "/toplist/trending-short-dramas",
+          "type": "string"
+        },
+        "name": {
+          "description": "groupName from the payload, e.g. \"Trending Now\".",
+          "example": "Trending Now",
+          "type": "string"
+        },
+        "titles": {
+          "items": {
+            "$ref": "#/definitions/netshort.Card"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.TitleResponse": {
+      "properties": {
+        "chase_count": {
+          "description": "totalChaseNums as the site prints it (\"2954.4K\").",
+          "example": "2954.4K",
+          "type": "string"
+        },
+        "cover": {
+          "type": "string"
+        },
+        "current_episode": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/netshort.CurrentEpisode"
+            }
+          ],
+          "description": "The episode the page opened on (initialCurrentEpisodeInfo)."
+        },
+        "episode_count": {
+          "description": "totalEpisode from the payload.",
+          "example": 35,
+          "type": "integer"
+        },
+        "episodes": {
+          "description": "The title's episodes (videoEpisodeInfos). The page carries the complete\nlist: 40, 46 and 90 entries were measured on 2026-11-29.",
+          "items": {
+            "$ref": "#/definitions/netshort.Episode"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as NetShort sent it (for example labelIds and the detail object's other keys). Omitted when there are none.",
+          "type": "object"
+        },
+        "has_more_episodes": {
+          "description": "True only when the page's declared episode total (the JSON-LD\nnumberOfEpisodes) is larger than the episodes returned. The page ships the\nwhole list, so this is normally false.",
+          "example": false,
+          "type": "boolean"
+        },
+        "hot_url": {
+          "description": "viewAllReviewsUrl: the title's /hotseries/<slug>-<id> landing path, the\nsame page netshort-hot lists as hot_url.",
+          "example": "/hotseries/the-dragons-silly-captive-2112388670085812226",
+          "type": "string"
+        },
+        "id": {
+          "example": "2112388670085812226",
+          "type": "string"
+        },
+        "is_delisted": {
+          "description": "True when the payload flags the title delisted.",
+          "type": "boolean"
+        },
+        "labels": {
+          "description": "Labels the payload lists for the title (type-1 space).",
+          "items": {
+            "$ref": "#/definitions/netshort.Label"
+          },
+          "type": "array"
+        },
+        "language": {
+          "description": "language: the title's own locale as the payload prints it, e.g. en_US.",
+          "example": "en_US",
+          "type": "string"
+        },
+        "library_id": {
+          "type": "string"
+        },
+        "like_count": {
+          "description": "totalLikeNums as the site prints it (\"282.6K\"): display text, not an\nexact integer.",
+          "example": "282.6K",
+          "type": "string"
+        },
+        "name": {
+          "example": "The Dragon's Silly Captive",
+          "type": "string"
+        },
+        "publish_time": {
+          "description": "publishTime as \"2006-01-02 15:04:05\"; the upstream's epoch-millisecond\nform is converted to UTC.",
+          "type": "string"
+        },
+        "recommendations": {
+          "description": "The page's own recommendation rail (hotRecommendList), 6 cards in the\ncapture.",
+          "items": {
+            "$ref": "#/definitions/netshort.Card"
+          },
+          "type": "array"
+        },
+        "synopsis": {
+          "type": "string"
+        },
+        "translations": {
+          "description": "Locale editions of the title, 17 in the 2026-11-15 capture (the title's\nown locale included). Each edition has its own title_id.",
+          "items": {
+            "$ref": "#/definitions/netshort.Translation"
+          },
+          "type": "array"
+        },
+        "url": {
+          "description": "Site-relative episode path from the payload.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.ToplistResponse": {
+      "properties": {
+        "board": {
+          "example": "trending-short-dramas",
+          "type": "string"
+        },
+        "name": {
+          "description": "Board display name from the site's own nav.",
+          "example": "Trending Now",
+          "type": "string"
+        },
+        "titles": {
+          "items": {
+            "$ref": "#/definitions/netshort.Card"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.Translation": {
+      "properties": {
+        "episode_count": {
+          "description": "Episode count the edition lists (languageDetail value2).",
+          "example": 40,
+          "type": "integer"
+        },
+        "iso": {
+          "description": "Locale code as the payload prints it, e.g. ja_JP.",
+          "example": "ja_JP",
+          "type": "string"
+        },
+        "label": {
+          "description": "The locale's own display name, e.g. 日本語. Empty when the payload lists the\nedition only in languageDetail.",
+          "example": "日本語",
+          "type": "string"
+        },
+        "locale": {
+          "description": "Site locale prefix, one of the 17 netshort.com locales (en, zh, ja, ...).",
+          "example": "ja",
+          "type": "string"
+        },
+        "title_id": {
+          "description": "shortPlayId of the translated edition: the trailing id of its URL.",
+          "example": "2112388670148726786",
+          "type": "string"
+        },
+        "url": {
+          "description": "Site-relative episode path of the translated edition.",
+          "example": "/ja/episode/竜王の無垢な虜身代わり花嫁の奇跡-2112388670148726786",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.browseResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.ListingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.genresResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.GenresResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.homeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.HomeResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.hotResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.HotResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.labelResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.ListingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.plotsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.ListingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.popularLabelsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.PopularLabelsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.titleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.TitleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.toplistResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.ToplistResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/netshort/browse": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of NetShort's (netshort.com) all-episodes browse index: 10 titles per page over the same 11,575-title catalogue as netshort-plots, with the site's own totalCount. It is the same library in the site's browse ordering and a different page size, so it overlaps netshort-plots almost completely — use netshort-plots for coverage and this endpoint when the browse order is what you want; do not merge the two expecting disjoint sets. Pages are 1-based; page 0 is rejected and a page past the end is a 404.",
+        "operationId": "netshort-browse",
+        "parameters": [
+          {
+            "description": "Locale, defaults to en",
+            "enum": [
+              "en",
+              "ar",
+              "cn",
+              "de",
+              "es",
+              "fr",
+              "hi",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "ms",
+              "pt",
+              "th",
+              "tr",
+              "vi",
+              "zh"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "1-based page of 10 titles, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.browseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one page of NetShort's browse index",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/genres": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns NetShort's (netshort.com) label taxonomy as the site's own plot index carries it: four navigation tabs (all-plots, story, characters, settings) and every label value underneath them, each with its labelId, labelName, site path and play count. This is the discovery endpoint for netshort-label, so a caller never has to guess a label id. The capture held 196 labels over the four tabs (146 distinct ids), and three tabs end at exactly 50: that is the upstream's own per-tab cap, not a truncation here, so capped reports it and the list must not be described as provably exhaustive. Labels here are the type-2 id space; the labels attached to a card are a different, type-1 vocabulary.",
+        "operationId": "netshort-genres",
+        "parameters": [
+          {
+            "description": "Locale, defaults to en",
+            "enum": [
+              "en",
+              "ar",
+              "cn",
+              "de",
+              "es",
+              "fr",
+              "hi",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "ms",
+              "pt",
+              "th",
+              "tr",
+              "vi",
+              "zh"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.genresResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NetShort's label taxonomy",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/home": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the NetShort (netshort.com) home page's five curated shelves (Trending Now, New Releases, Highly Recommended, Exclusive Originals and one editorial shelf), each with its display name, its \"see all\" link and 11-12 titles. Every title carries its shortPlayId, library id, name, episode path, cover, synopsis, episode count, finished flag, locale and labels. The page's separate hero carousel (initialSwiperData, 10 titles in English and 5 to 6 in the other locales) is returned as hero. Pass language to read a different locale's catalogue: the site offers 17 locales and each is a separate library, so shelves and ids differ per locale. Take a title id from any card and pass it to netshort-title; take a label id and name from netshort-genres for netshort-label.",
+        "operationId": "netshort-home",
+        "parameters": [
+          {
+            "description": "Locale, defaults to en (the un-prefixed default)",
+            "enum": [
+              "en",
+              "ar",
+              "cn",
+              "de",
+              "es",
+              "fr",
+              "hi",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "ms",
+              "pt",
+              "th",
+              "tr",
+              "vi",
+              "zh"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.homeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NetShort's home shelves",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/hot": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of NetShort's (netshort.com) hot-series index, the site's own marketing list at /hotseries: 20 titles per page with the site's own totalCount (12,191 entries for English on 2026-11-28, so 610 pages), page number and page size. Each row is a catalogue card (shortPlayId, library id, name, episode path, cover, synopsis, episode count) plus the marketing entry id, the title's /hotseries/ landing path and the language the row reports. It is a different list from the four toplist boards: page 1 shared no title with trending-short-dramas on 2026-11-28. Take a title id to netshort-title. Pages are 1-based path segments and page 0 is rejected locally; a page past the end answers HTTP 404 upstream, so walk until a 404. Pass language for one of the site's 17 locale catalogues; each locale has its own list and total.",
+        "operationId": "netshort-hot",
+        "parameters": [
+          {
+            "description": "Locale, defaults to en (the un-prefixed default)",
+            "enum": [
+              "en",
+              "ar",
+              "cn",
+              "de",
+              "es",
+              "fr",
+              "hi",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "ms",
+              "pt",
+              "th",
+              "tr",
+              "vi",
+              "zh"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "1-based page of 20 titles, defaults to 1; a page past the end is a 404",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.hotResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one page of NetShort's hot-series index",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/label": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of one NetShort (netshort.com) label listing: 24 titles per page with the site's own totalCount for that label, in the same card shape as netshort-plots. Take label_id and name from netshort-genres — the site's own label path is /drama/<name>-<id>-2 and carries both, so a type-2 label id without its name is rejected locally. Label pages are English-only in practice regardless of the site's locale prefixes. Pages are 1-based; page 0 is rejected and a page past the end is a 404.",
+        "operationId": "netshort-label",
+        "parameters": [
+          {
+            "description": "Type-2 labelId from netshort-genres",
+            "in": "query",
+            "name": "label_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2117544125728063490"
+          },
+          {
+            "description": "labelName of the same label from netshort-genres; it is part of the site's own path",
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "type": "string",
+            "x-example": "Revenge"
+          },
+          {
+            "description": "1-based page of 24 titles, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.labelResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one page of a NetShort label listing",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/plots": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of NetShort's (netshort.com) complete catalogue in the site's plot-index order: 24 titles per page with the site's own totalCount (11,575 titles in the 2026-11-07 capture), page number and page size. Each card carries its locale and /full-episodes path. The plot index also returns its own 10-label strip as featured_labels (type-1 label ids). Use it to walk the whole library; consecutive pages do not overlap. Pages are 1-based path segments: page 1 is the canonical un-suffixed URL and page 0 is rejected locally. A page past the end answers HTTP 404 upstream, so has-next is only ever a full-page signal — walk until a 404. Pass language for one of the site's 17 locale catalogues.",
+        "operationId": "netshort-plots",
+        "parameters": [
+          {
+            "description": "Locale, defaults to en",
+            "enum": [
+              "en",
+              "ar",
+              "cn",
+              "de",
+              "es",
+              "fr",
+              "hi",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "ms",
+              "pt",
+              "th",
+              "tr",
+              "vi",
+              "zh"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "1-based page of 24 titles, defaults to 1; a page past the end is a 404",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.plotsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one page of NetShort's whole catalogue",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/popular-labels": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns NetShort's (netshort.com) popular-label strip, read through the site's own encrypted XHR (queryPopularLabelList/cascade_label) with the key material taken from the site's public bundle at runtime and never pinned. Each label has its labelId, labelName, the site path the payload prints and its play count. The strip held five labels on 2026-11-28 (Warlord, Son-in-Law, Tycoon, Soldier King, Immortal), every play count was 0, and the route has no paging. These are the type-1 label space, the labels attached to cards (path /drama/name-id); netshort-label serves the type-2 navigation labels from netshort-genres instead, so these ids are not accepted there. language selects the locale: ja_JP returns the same five concepts with Japanese names, distinct ids and /ja/drama/ paths.",
+        "operationId": "netshort-popular-labels",
+        "parameters": [
+          {
+            "description": "Locale sent as content-language",
+            "enum": [
+              "en_US",
+              "zh_TW",
+              "ja_JP",
+              "ko_KR",
+              "es_ES",
+              "th_TH",
+              "id_ID",
+              "pt_PT",
+              "zh_CN",
+              "it_IT",
+              "de_DE",
+              "fr_FR",
+              "tr_TR",
+              "ms_MY",
+              "ar_AE",
+              "vi_VN",
+              "hi_IN"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en_US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.popularLabelsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NetShort's popular labels",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of NetShort (netshort.com) keyword search results: each match's shortPlayId, library id, name with the upstream's highlight markup stripped, episode path, cover, synopsis, episode count and labels. This is the platform's only real search — its /search page ships just the site shell — and it is reached through the site's own encrypted XHR, with the key material read from the site's public bundle at runtime and never pinned. The search is fuzzy, not exact: an unmatched keyword still returns token matches, so treat results as approximate and never read an empty result as \"no such title\" (only an empty query is empty, and that is rejected locally). Pages are not a strict partition either — page 2 repeated 2 of page 1's 15 ids in the 2026-11-07 measurement — so dedupe by id when accumulating pages. The upstream applies a floor of 15 items on page 1, so a response can carry more results than page_size. language selects the locale and results are locale-specific.",
+        "operationId": "netshort-search",
+        "parameters": [
+          {
+            "description": "Keyword to search for",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "love"
+          },
+          {
+            "description": "1-based result page, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page, 1-50, default 10; the upstream floors page 1 at 15 items",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Locale sent as content-language; results are locale-specific",
+            "enum": [
+              "en_US",
+              "zh_TW",
+              "ja_JP",
+              "ko_KR",
+              "es_ES",
+              "th_TH",
+              "id_ID",
+              "pt_PT",
+              "zh_CN",
+              "it_IT",
+              "de_DE",
+              "fr_FR",
+              "tr_TR",
+              "ms_MY",
+              "ar_AE",
+              "vi_VN",
+              "hi_IN"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en_US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search NetShort's catalogue by keyword",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/title": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one NetShort (netshort.com) title: shortPlayId, library id, name, canonical episode path, cover, synopsis, label list, the site's own like and chase counters (display strings such as 282.6K, not exact integers), publish time, delisted flag, the title's own locale and its /hotseries landing path, and every episode the page carries (episode id, number, lock flag, cover and the episode's own page path; 40, 46 and 90 episodes were measured, so the list is not capped). It also returns the 17 locale editions of the title (locale, iso code, the locale's own name, the edition's own title id, path and episode count), the page's recommendation rail as catalogue cards, and the episode the page opens on (id, number, in-app coin price, duration in seconds and its creation, upload, update and publish times). Every other upstream key (the signed play URL playVoucher, subtitleList, shortPlayAddress and the rest) is returned in the extras of the title, each episode, each card and the opening episode. has_more_episodes is true only when the page's declared episode total exceeds the episodes listed. An unknown title id is a 404.",
+        "operationId": "netshort-title",
+        "parameters": [
+          {
+            "description": "shortPlayId from any catalogue card or search result",
+            "in": "query",
+            "name": "title_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2112388670085812226"
+          },
+          {
+            "description": "Optional slug from the card URL (the text between /episode/ and the trailing -id); the id resolves the route",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "the-dragons-silly-captive"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.titleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one NetShort title with its episode window",
+        "tags": [
+          "netshort"
+        ]
+      }
+    },
+    "/netshort/toplist": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one of NetShort's (netshort.com) four fixed toplist boards: twelve titles with the same card shape as the other catalogue endpoints and no paging. The four boards — trending-short-dramas, new-short-drama-releases, recommended-short-dramas, exclusive-original-short-dramas — are the complete set from the site's own navigation, and each board's titles also appear as a home shelf, so this is the cheaper single-board read. An unknown board is rejected locally.",
+        "operationId": "netshort-toplist",
+        "parameters": [
+          {
+            "description": "Board slug",
+            "enum": [
+              "trending-short-dramas",
+              "new-short-drama-releases",
+              "recommended-short-dramas",
+              "exclusive-original-short-dramas"
+            ],
+            "in": "query",
+            "name": "board",
+            "required": true,
+            "type": "string",
+            "x-example": "trending-short-dramas"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.toplistResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one NetShort toplist board",
+        "tags": [
+          "netshort"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "netshort"
+    }
+  ]
+}
