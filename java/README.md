@@ -10,7 +10,7 @@ The official Java client for Crawlora's hosted NetShort API. It exposes 10 endpo
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-netshort</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 

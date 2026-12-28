@@ -9,7 +9,7 @@ import {
 
 export class NetShortClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-netshort-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-netshort-js/0.2.0" });
     this["browse"] = (...args) => this.request("netshort-browse", ...args);
     this["genres"] = (...args) => this.request("netshort-genres", ...args);
     this["home"] = (...args) => this.request("netshort-home", ...args);
@@ -32,5 +32,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default NetShortClient;

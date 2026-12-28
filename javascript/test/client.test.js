@@ -26,7 +26,7 @@ test("serializes required query/path values, adds API key and platform User-Agen
   await client.request("netshort-label", {"label_id": "sample", "name": "sample"});
   assert.match(seen.url, /\/netshort\/label/);
   assert.equal(seen.headers["x-api-key"], "secret");
-  assert.equal(seen.headers["user-agent"], "crawlora-netshort-js/0.1.0");
+  assert.equal(seen.headers["user-agent"], "crawlora-netshort-js/0.2.0");
 });
 
 test("allows caller User-Agent override and response text mode", async () => {

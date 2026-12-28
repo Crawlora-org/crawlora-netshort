@@ -10,7 +10,7 @@ Official Crawlora client packages for the hosted NetShort API. Access 10 API end
 - Python: [`crawlora-netshort`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-netshort`](go.mod)
 - Ruby: [`crawlora-netshort`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-netshort:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-netshort:0.2.0`](java/README.md)
 - PHP: [`crawlora/netshort`](php/README.md)
 - Rust: [`crawlora-netshort`](rust/README.md)
 

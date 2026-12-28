@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = NetShortClient
 AsyncClient = AsyncNetShortClient
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 DISPLAY_NAME = 'NetShort'
 PLATFORM = 'netshort'
-CONTRACT_REVISION = 'sha256:34c02ce7e2735f61bbe48f177cd28bebb770fa7e348fab83d84b5b59de806e31'
+CONTRACT_REVISION = 'sha256:516d50aa736e8ee914fc6a98cba6da8f5446a63ff8696886c5066a3f415dd200'
 
 __all__ = [
     "NetShortClient", "AsyncNetShortClient", "Client", "AsyncClient",

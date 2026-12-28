@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class NetShortClient(CrawloraClient):
     """Synchronous NetShort API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-netshort-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-netshort-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def browse(self, **params: Any) -> Any:
@@ -73,7 +73,7 @@ class NetShortClient(CrawloraClient):
 class AsyncNetShortClient(AsyncCrawloraClient):
     """Asynchronous NetShort API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-netshort-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-netshort-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def browse(self, **params: Any) -> Any:

@@ -1,6 +1,6 @@
 [package]
 name = "crawlora-netshort"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.88"
 description = "Async Rust client for Crawlora's hosted NetShort API. Access short-drama discovery, search, genres, labels, rankings, and public title details. Requires a Crawlora API key."
